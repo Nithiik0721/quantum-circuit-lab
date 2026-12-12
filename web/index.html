@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11141a"><title>Quantum Circuit Lab</title><link rel="stylesheet" href="/studio.css"><script src="/studio.js" defer></script></head>
+<body><header><div class="shell brand"><span class="mark" aria-hidden="true">ψ</span> Quantum Circuit Lab <span class="local"><i></i> Local simulator</span></div></header>
+<main class="shell"><h1>Circuit studio</h1><p class="intro">Prepare a quantum state, then measure it one shot at a time.</p>
+<div class="layout"><aside><form id="form"><h2>Experiment</h2><label for="preset">Circuit preset</label><select id="preset"><option value="bell">Bell pair</option><option value="ghz">GHZ state</option><option value="grover">Grover search</option><option value="custom">Custom circuit</option></select>
+<div id="widthBox" hidden><label for="width">Qubits <output id="widthValue">3</output></label><input id="width" type="range" min="2" max="8" value="3"></div>
+<div id="targetBox" hidden><label for="target">Marked state</label><select id="target"><option>00</option><option>01</option><option selected>10</option><option>11</option></select></div>
+<div id="editorBox" hidden><label for="editor">Gate sequence</label><textarea id="editor" rows="5" spellcheck="false">H 0
+CX 0 1</textarea><small>One gate per line. Try H 0, X 1, P 0 1.57, RY 1 0.8, CX 0 1 or CZ 0 1. Angles use radians.</small></div>
+<hr><label for="shots">Measurement shots</label><input id="shots" type="number" min="1" max="65536" value="1000" required>
+<label for="seed">Random seed</label><input id="seed" value="42" required pattern="-?[0-9]+" inputmode="numeric">
+<button type="submit" id="run">▶ &nbsp; Run circuit</button><p id="status" role="status"></p></form></aside>
+<div class="work"><section><div class="heading"><h2 id="title">Bell pair</h2><span id="meta"></span></div><div id="diagram" tabindex="0" aria-label="Circuit diagram"></div><p class="caption" id="caption"></p></section>
+<section><div class="heading"><h2>Measurement distribution</h2></div><div class="legend"><span><i></i> Exact probability</span><span><i></i> Sampled frequency</span></div><div id="results"></div></section></div></div></main></body></html>
